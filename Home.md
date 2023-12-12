@@ -57,5 +57,12 @@ Then, press "Analyse" and Ranalyser fits using MATLAB's built-in function '[opti
 <img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/49a18e64-32b2-42fb-bb4f-5844b64d98e0 width="500" >
 
 #### 3.3. Real fit (N Prob)
+This method can be used when the end-members are clearly identified and follow a normal distribution. End-members are loaded by pressing 'Load endmembers' and reading the mean and standard deviation from a CSV.  
+
+<img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/32f4ffb1-137d-432b-9bc4-b1ca73350e96 width="200" >
+
+Based on this information, fitting is performed using '[optimoptions](https://jp.mathworks.com/help/optim/ug/optim.problemdef.optimizationproblem.optimoptions.html)' to minimize the sum of squares of the differences between each bin and the model, thereby calculating the mixing ratio.
+
+<img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/dd738950-b810-4eae-bb25-12cf4ca29e4b width="500" >
 
 ### 4. Export results
