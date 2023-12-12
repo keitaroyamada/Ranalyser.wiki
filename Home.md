@@ -4,7 +4,7 @@ Welcome to the Ranalyser wiki!
 
 
 # Ranalyser
-Ranalyser is support tool for [Rgrains](https://github.com/keitaroyamada/Rgrains). This app allows us to fit statistical distribution or other measurement dataset.
+Ranalyser is support tool for [Rgrains](https://github.com/keitaroyamada/Rgrains). This app allows us to fit statistical distribution or other measurement dataset. Ranalyser calculates the mixing ratios of the distribution based on the information of the end-members and the model. The results are shown as percentages in 'contribution' in the table. However, Ranalyser only returns the calculation results. Therefore, please evaluate the mixing ratios carefully."
 
 ## Usage
 
@@ -66,3 +66,4 @@ Based on this information, fitting is performed using '[optimoptions](https://jp
 <img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/dd738950-b810-4eae-bb25-12cf4ca29e4b width="500" >
 
 ### 4. Export results
+The calculation results can be exported as a CSV file. Select the table you wish to save from 'table type', and click 'save shown table' to save it as a CSV.
