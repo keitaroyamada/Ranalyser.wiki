@@ -39,10 +39,15 @@ This is the recommended setting. Ranalyser creates a histogram based on counts.
 
 
 ### 3. Analyse
-#### 3.1. Gaussian mixture model
-[fitgmdist](https://jp.mathworks.com/help/stats/fitgmdist.html)
+#### 3.1. Gaussian mixture model  
+When it is assumed that the distribution of the entered data is formed by a mixture of multiple normal distributions (gaussian mixture model), this method can be used. By inputting the number of classes thought to be mixed and clicking 'analyse', the mixing ratio will be calculated. This calculation is performed using MATLAB's built-in function ['fitgmdist'](https://jp.mathworks.com/help/stats/fitgmdist.html). For more details, please refer to the linked page.  
+The calculation results will be displayed in the table on the right. Please judge whether the fit is appropriate or not based on the AIC (Akaike Information Criterion), BIC (Bayesian Information Criterion), etc. If the fit is not good, try changing the number of classes. If it still does not good,  it may indicate that the data cannot be represented by a gaussian mixture model.
+
+<img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/e0707736-4c84-480a-92cf-a2b0ed2e7a2f width="500" >
 
 #### 3.2. Real fit
+
+
 #### 3.3. Real fit (N Prob)
 
 ### 4. Export results
