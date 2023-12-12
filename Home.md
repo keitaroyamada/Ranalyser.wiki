@@ -41,12 +41,20 @@ This is the recommended setting. Ranalyser creates a histogram based on counts.
 ### 3. Analyse
 #### 3.1. Gaussian mixture model  
 When it is assumed that the distribution of the entered data is formed by a mixture of multiple normal distributions (gaussian mixture model), this method can be used. By inputting the number of classes thought to be mixed and clicking 'analyse', the mixing ratio will be calculated. This calculation is performed using MATLAB's built-in function ['fitgmdist'](https://jp.mathworks.com/help/stats/fitgmdist.html). For more details, please refer to the linked page.  
-The calculation results will be displayed in the table on the right. Please judge whether the fit is appropriate or not based on the AIC (Akaike Information Criterion), BIC (Bayesian Information Criterion), etc. If the fit is not good, try changing the number of classes. If it still does not good,  it may indicate that the data cannot be represented by a gaussian mixture model.
+The calculation results will be displayed in the table on the right. Please judge whether the fit is appropriate or not based on the AIC (Akaike Information Criterion), BIC (Bayesian Information Criterion), etc. If the fit is not good, try changing the number of classes. If it still does not good,  it may indicate that the data cannot be represented by a gaussian mixture model. The options are available in [Advanced settings > analysis settings].
 
 <img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/e0707736-4c84-480a-92cf-a2b0ed2e7a2f width="500" >
 
 #### 3.2. Real fit
+This method can be used when all the source end-members are clearly identified. It calculates the mixing ratios using the distributions of the end-members, so they do not need to be normal distributions. 　
 
+First, load the data of the end-members. Press "Load endmembers" and read a CSV where each end-member is entered in separate columns. 　
+
+<img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/53416c6f-8981-4e0d-a8ff-e63670001a0a width="100" >
+
+Then, press "Analyse" and Ranalyser fits using MATLAB's built-in function '[optimoptions](https://jp.mathworks.com/help/optim/ug/optim.problemdef.optimizationproblem.optimoptions.html)' to minimize the  sum of squares of the difference between the model and each bin. The fit results will be displayed in the table on the right. First, check if the results have converged, and then evaluate the model based on criteria such as the RMSE. The options are available in [Advanced settings > analysis settings].
+
+<img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/49a18e64-32b2-42fb-bb4f-5844b64d98e0 width="500" >
 
 #### 3.3. Real fit (N Prob)
 
