@@ -52,7 +52,7 @@ First, load the data of the end-members. Press "Load endmembers" and read a CSV 
 
 <img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/53416c6f-8981-4e0d-a8ff-e63670001a0a width="100" >
 
-Then, press "Analyse" and Ranalyser fits using MATLAB's built-in function '[optimoptions](https://jp.mathworks.com/help/optim/ug/optim.problemdef.optimizationproblem.optimoptions.html)' to minimize the  sum of squares of the difference between the model and each bin. The fit results will be displayed in the table on the right. First, check if the results have converged, and then evaluate the model based on criteria such as the RMSE. The options are available in [Advanced settings > analysis settings].
+Then, press "Analyse" and Ranalyser fits using MATLAB's built-in function '[fmincon](https://jp.mathworks.com/help/optim/ug/fmincon.html)' to minimize the  sum of squares of the difference between the model and each bin. The fit results will be displayed in the table on the right. First, check if the results have converged, and then evaluate the model based on criteria such as the RMSE. The options are available in [Advanced settings > analysis settings].
 
 <img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/49a18e64-32b2-42fb-bb4f-5844b64d98e0 width="500" >
 
@@ -61,9 +61,18 @@ This method can be used when the end-members are clearly identified and follow a
 
 <img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/32f4ffb1-137d-432b-9bc4-b1ca73350e96 width="200" >
 
-Based on this information, fitting is performed using '[optimoptions](https://jp.mathworks.com/help/optim/ug/optim.problemdef.optimizationproblem.optimoptions.html)' to minimize the sum of squares of the differences between each bin and the model, thereby calculating the mixing ratio.
+Based on this information, fitting is performed using '[fmincon](https://jp.mathworks.com/help/optim/ug/fmincon.html)' to minimize the sum of squares of the differences between each bin and the model, thereby calculating the mixing ratio.
 
 <img src=https://github.com/keitaroyamada/Ranalyser/assets/146403785/dd738950-b810-4eae-bb25-12cf4ca29e4b width="500" >
 
 ### 4. Export results
 The calculation results can be exported as a CSV file. Select the table you wish to save from 'table type', and click 'save shown table' to save it as a CSV.
+
+### 5. Test
+Ranalyser can perform tests from 'test' menu. The supported tests are as follows.
+* _**1 sample KS test**_  
+The KS test performs a test on the currently displayed data using [Kolmogorov–Smirnov test](https://jp.mathworks.com/help/stats/kstest.html) at a 5% significance level. This method can verify whether the distribution is normal.
+
+* _**2 sample MWU test**_  
+The MWU test performs a test at a 5% significance level using [Mann–Whitney U test](https://jp.mathworks.com/help/stats/ranksum.html) on two selected data from the loaded table data. This method can verify whether the two distributions are derived from the same population.
+
